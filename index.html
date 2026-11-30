@@ -1176,6 +1176,8 @@ body.locked > *:not(#acc-gate){display:none!important} body.locked > #eq-pop.eqw
 <small style="display:block;margin-top:2px">Jusqu'à 3 offres (par exemple une offre permanente et une offre de saison). Elles s'affichent sous « Mes offres », avec la mention « non cumulables avec d'autres offres en cours ».</small>
 <div id="ex-offs"></div>
 <button id="ex-off-add" type="button" style="background:none;border:1.5px solid var(--dore);color:var(--brun);border-radius:20px;padding:7px 14px;font-size:13px;font-family:inherit;cursor:pointer;margin-top:8px">+ Ajouter une offre</button>
+<label for="ex-exh" style="display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;font-weight:700;cursor:pointer"><input type="checkbox" id="ex-exh" checked style="width:20px;height:20px;flex:none">Afficher les offres EXHALESSENCE sur ma page</label>
+<small style="display:block;margin-top:2px">Cochée : les offres EXHALESSENCE de votre marraine s'affichent sur votre page. Décochée : elles n'apparaissent pas.</small>
 <label for="ex-fid" style="display:block;margin-top:14px;font-size:14px;font-weight:700">Ma carte de fidélité</label>
 <textarea id="ex-fid" rows="2" maxlength="300" placeholder="Ex. : 5 produits achetés, le 6e offert" style="width:100%;margin-top:8px;padding:10px;border:1.5px solid var(--dore);border-radius:var(--r-sm);font-size:16px;font-family:inherit"></textarea>
 <small>Photo, logo, réseaux et offres sont visibles par toutes les personnes à qui vous donnez votre lien. Si vous ne remplissez rien, rien ne s'affiche.</small>
@@ -1806,8 +1808,9 @@ function exOffsAff(){var z=$("ex-offs");if(!z)return;z.textContent="";
  var ab=$("ex-off-add");if(ab)ab.style.display=exOffs.length>=3?"none":""}
 function exAff(){exOffsAff();[["logo",exLogo],["photo",exPhoto]].forEach(function(a){var z=$("ex-"+a[0]+"-z");z.style.display=a[1]?"block":"none";if(a[1])$("ex-"+a[0]+"-v").src=a[1]});
  var u=$("ex-res");u.textContent="";exRes.forEach(function(r,k){var li=document.createElement("li");li.style.cssText="padding:4px 0";li.appendChild(document.createTextNode((LB[r.t]||r.t)+" : "+r.u+" "));var b=document.createElement("button");b.type="button";b.textContent="Retirer";b.setAttribute("aria-label","Retirer "+(LB[r.t]||r.t));b.style.cssText="background:none;border:none;color:var(--brun-m);text-decoration:underline;font-size:13px;font-family:inherit;cursor:pointer";b.addEventListener("click",function(){exRes.splice(k,1);exAff()});li.appendChild(b);u.appendChild(li)})}
-function exRemplir(p){$("ex-soc").value=p.societe||"";exLogo=p.logo||"";exPhoto=p.photo||"";exRes=(p.reseaux||[]).slice();exOffs=(p.offs||[]).map(function(o){return{t:o.t||"",perm:!!o.perm,du:o.du||"",au:o.au||"",ph:(o.ph||[]).slice(0,5)}});$("ex-fid").value=p.fidelite||"";exAff()}
-function exPrendre(d){if($("ex-res-u").value.trim())$("ex-res-add").click();d.societe=$("ex-soc").value.trim();d.logo=exLogo;d.photo=exPhoto;d.reseaux=exRes;d.offs=exOffs.filter(function(o){return o.t.trim()||o.ph.length}).map(function(o){return{t:o.t.trim(),perm:!!o.perm,du:o.perm?"":o.du,au:o.perm?"":o.au,ph:o.ph.slice(0,5)}});d.fidelite=$("ex-fid").value.trim()}
+window.fidSans=function(f){return String(f||"").indexOf("[sans-offres-exh]")===0};window.fidNet=function(f){return String(f||"").replace("[sans-offres-exh]","").trim()};
+function exRemplir(p){$("ex-soc").value=p.societe||"";exLogo=p.logo||"";exPhoto=p.photo||"";exRes=(p.reseaux||[]).slice();exOffs=(p.offs||[]).map(function(o){return{t:o.t||"",perm:!!o.perm,du:o.du||"",au:o.au||"",ph:(o.ph||[]).slice(0,5)}});$("ex-fid").value=window.fidNet(p.fidelite);$("ex-exh").checked=!window.fidSans(p.fidelite);exAff()}
+function exPrendre(d){if($("ex-res-u").value.trim())$("ex-res-add").click();d.societe=$("ex-soc").value.trim();d.logo=exLogo;d.photo=exPhoto;d.reseaux=exRes;d.offs=exOffs.filter(function(o){return o.t.trim()||o.ph.length}).map(function(o){return{t:o.t.trim(),perm:!!o.perm,du:o.perm?"":o.du,au:o.perm?"":o.au,ph:o.ph.slice(0,5)}});var fv=$("ex-fid").value.trim();d.fidelite=$("ex-exh").checked?fv:"[sans-offres-exh]"+fv.slice(0,300-17)}
 function reduire(file,max,mime,cb,lim){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var w=Math.min(max,im.width),q=.78,m=mime;(function essai(){var h=Math.max(1,Math.round(im.height*w/im.width)),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");if(m==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);var o=c.toDataURL(m,q);if(m==="image/webp"&&o.indexOf("data:image/webp")!==0){m="image/png";o=c.toDataURL(m)}
  if(o.length>(lim||45000)){if(m!=="image/png"&&q>.5)q-=.1;else w=Math.round(w*.85);if(w<80)return cb("");return essai()}cb(o)})()};im.onerror=function(){cb("")};im.src=fr.result};fr.onerror=function(){cb("")};fr.readAsDataURL(file)}
 [["logo",360,"image/webp"],["photo",560,"image/jpeg"]].forEach(function(a){$("ex-"+a[0]+"-f").addEventListener("change",function(){var f=this.files&&this.files[0],inp=this;if(!f)return;msg("Image en cours de préparation…",true);reduire(f,a[1],a[2],function(o){inp.value="";if(!o)return msg("Cette image n'a pas pu être utilisée. Essayez-en une autre.");exSet(a[0],o);exAff();msg("Image prête."+rap(),true)})});
@@ -1942,6 +1945,7 @@ function accord(){var T=window.TEAM||{};if(!(T.prenom||T.nom))return;var f=T.g==
 function offreActive(du,au){var j=function(v){var m=String(v||"").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+"-"+m[2]+"-"+m[1]:""},a=j(du),b=j(au),t="";try{t=new Date().toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"})}catch(e){return true}if(a&&t<a)return false;if(b&&t>b)return false;return true}
 function appliquer(d){
  if(!d||d.vide)return;
+ window.exhSansOff=window.fidSans(d.fidelite);window.ofMaj&&ofMaj();window.cmdOffresMaj&&cmdOffresMaj();
  var br=$("tb-brand");
  if(br&&(d.societe||okImg(d.logo))){br.textContent="";br.style.display="inline-flex";br.style.alignItems="center";br.style.gap="8px";br.style.textAlign="left";
   if(okImg(d.logo)){var im=document.createElement("img");im.src=d.logo;im.alt=d.societe?"Logo "+d.societe:"Logo";im.style.cssText="max-height:34px;max-width:90px;display:block;mix-blend-mode:multiply";br.appendChild(im)}
@@ -1959,7 +1963,7 @@ function appliquer(d){
   LO.forEach(function(o){var bx=document.createElement("div");bx.style.cssText="margin:0 0 22px;text-align:center";if(o.t){var pt=document.createElement("p");pt.className="sdesc";pt.style.whiteSpace="pre-line";pt.textContent=o.t;bx.appendChild(pt)}
    var ph=(o.ph||[]).filter(okImg).slice(0,5);if(ph.length){var g=document.createElement("div");g.style.cssText="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px";ph.forEach(function(u,k){var im=document.createElement("img");im.src=u;im.alt="Photo "+(k+1)+" de l'offre";im.style.cssText="max-width:min(220px,100%);border-radius:14px;box-shadow:0 8px 24px rgba(44,24,16,.16)";g.appendChild(im)});bx.appendChild(g)}ol.appendChild(bx)});
   $("of-vide").hidden=true;window.cmdOffresMaj&&cmdOffresMaj()}
- if(d.fidelite){$("pp-fid").hidden=false;$("pp-fid-t").textContent=d.fidelite;$("exh-perso").hidden=false;
+ if(window.fidNet(d.fidelite)){$("pp-fid").hidden=false;$("pp-fid-t").textContent=window.fidNet(d.fidelite);$("exh-perso").hidden=false;
   var m=document.querySelector('a[data-m="exh-offre"]');if(m){var n=m.cloneNode(true);n.setAttribute("data-m","exh-perso");n.textContent="Ma fidélité";n.onclick=function(){allerVersAncreExh("exh-perso");return false};m.parentNode.insertBefore(n,m.nextSibling)}}
  var rs=(d.reseaux||[]).filter(function(r){return r&&/^https:\/\//.test(r.u||"")}),z=$("ft-res");
  rs.forEach(function(r){var a=document.createElement("a");a.className="ft-ic";a.target="_blank";a.rel="noopener noreferrer";a.href=r.u;var nom=LB[r.t]||"Mon lien";a.setAttribute("aria-label",nom+" (s'ouvre dans un nouvel onglet)");a.innerHTML=ICO[r.t]||ICO.autre;var sp=document.createElement("span");sp.textContent=nom;a.appendChild(sp);z.appendChild(a)});
@@ -2101,7 +2105,7 @@ $("bn-jpg").addEventListener("click",recapJpeg);
 /* rappel de ses offres, de sa carte de fidélité et des offres EXHALESSENCE */
 var memoOk=0;
 function memo(){if(memoOk||!jeton())return;memoOk=1;var lignesM=[];
- post("/equipe/moi",{}).then(function(r){if(r.ok&&r.profil){var p=r.profil;moi=p;(p.offs||[]).forEach(function(o,i){lignesM.push("Mes offres"+(p.offs.length>1?" ("+(i+1)+")":"")+" : "+o.t+(o.perm?" (permanente)":(o.du||o.au?" (valable "+(o.du?"du "+o.du+" ":"")+(o.au?"au "+o.au:"")+")":"")))});if(p.fidelite)lignesM.push("Ma carte de fidélité : "+p.fidelite)}return post("/equipe/offres",{})}).then(function(r){if(r&&r.texte)lignesM.push("Offres EXHALESSENCE :\n"+r.texte);if(lignesM.length){$("bn-memo").hidden=false;$("bn-memo").textContent=lignesM.join("\n")}}).catch(function(){memoOk=0})}
+ post("/equipe/moi",{}).then(function(r){if(r.ok&&r.profil){var p=r.profil;moi=p;(p.offs||[]).forEach(function(o,i){lignesM.push("Mes offres"+(p.offs.length>1?" ("+(i+1)+")":"")+" : "+o.t+(o.perm?" (permanente)":(o.du||o.au?" (valable "+(o.du?"du "+o.du+" ":"")+(o.au?"au "+o.au:"")+")":"")))});window.__sxm=window.fidSans(p.fidelite);if(window.fidNet(p.fidelite))lignesM.push("Ma carte de fidélité : "+window.fidNet(p.fidelite))}return post("/equipe/offres",{})}).then(function(r){if(r&&r.texte&&!window.__sxm)lignesM.push("Offres EXHALESSENCE :\n"+r.texte);if(lignesM.length){$("bn-memo").hidden=false;$("bn-memo").textContent=lignesM.join("\n")}}).catch(function(){memoOk=0})}
 /* ---- Espace administrateur : Mes ventes ---- */
 function ligneTxt(parent,label,val){if(!val)return;var p=document.createElement("p");p.style.cssText="font-size:14px;margin-top:3px;white-space:pre-line;word-break:break-word";var b=document.createElement("b");b.textContent=label+" : ";p.appendChild(b);p.appendChild(document.createTextNode(val));parent.appendChild(p)}
 function ventes(){
@@ -2155,9 +2159,9 @@ function cle(){var d=window.__BF_NOW?new Date(window.__BF_NOW):new Date(),o={};
  return o.year+"-"+o.month+"-"+o.day+"T"+o.hour}
 /* Black Friday EXHALESSENCE : affiché dès le 26/11 pour les essais (début normal : 27/11 à 6 h), fin le 29/11 à 23 h 59 */
 var BF_DEBUT="2026-11-26T00",BF_FIN="2026-11-29T23",IMG_DEBUT="2026-11-26T00";
-window.ofBfActif=function(){var c=cle();return BF_DEBUT<=c&&c<=BF_FIN};
+window.ofBfActif=function(){var c=cle();return !window.exhSansOff&&BF_DEBUT<=c&&c<=BF_FIN};
 window.ofMaj=function(){try{var c=cle(),bf=window.ofBfActif(),e=function(i){return document.getElementById(i)};
- e("of-exh-bf").hidden=!bf;e("of-exh-t").hidden=!window.__ofTxt;e("of-exh-vide").hidden=bf||!!window.__ofTxt;
+ e("of-exh").hidden=!!window.exhSansOff;e("of-exh-bf").hidden=!bf;e("of-exh-t").hidden=!window.__ofTxt;e("of-exh-vide").hidden=bf||!!window.__ofTxt;
  if(bf&&c>=IMG_DEBUT)document.querySelectorAll("#of-exh-bf img[data-src]").forEach(function(i){i.src=i.getAttribute("data-src");i.removeAttribute("data-src")})}catch(x){}};
 window.ofMaj();window.cmdOffresMaj&&window.cmdOffresMaj();setInterval(window.ofMaj,60000);
 })();

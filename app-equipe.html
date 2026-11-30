@@ -632,7 +632,7 @@ $("bn-jpg").addEventListener("click",recapJpeg);
 /* rappel de ses offres, de sa carte de fidélité et des offres EXHALESSENCE */
 var memoOk=0;
 function memo(){if(memoOk||!jeton)return;memoOk=1;var lignesM=[];
- post("/equipe/moi",{}).then(function(r){if(r.ok&&r.profil){var p=r.profil;moi=p;(p.offs||[]).forEach(function(o,i){lignesM.push("Mes offres"+(p.offs.length>1?" ("+(i+1)+")":"")+" : "+o.t+(o.perm?" (permanente)":(o.du||o.au?" (valable "+(o.du?"du "+o.du+" ":"")+(o.au?"au "+o.au:"")+")":"")))});if(p.fidelite)lignesM.push("Ma carte de fidélité : "+p.fidelite)}return post("/equipe/offres",{})}).then(function(r){if(r&&r.texte)lignesM.push("Offres EXHALESSENCE :\n"+r.texte);if(lignesM.length){$("bn-memo").hidden=false;$("bn-memo").textContent=lignesM.join("\n")}}).catch(function(){memoOk=0})}
+ post("/equipe/moi",{}).then(function(r){if(r.ok&&r.profil){var p=r.profil;moi=p;(p.offs||[]).forEach(function(o,i){lignesM.push("Mes offres"+(p.offs.length>1?" ("+(i+1)+")":"")+" : "+o.t+(o.perm?" (permanente)":(o.du||o.au?" (valable "+(o.du?"du "+o.du+" ":"")+(o.au?"au "+o.au:"")+")":"")))});window.__sxm=/^\[sans-offres-exh\]/.test(p.fidelite||"");if(String(p.fidelite||"").replace("[sans-offres-exh]","").trim())lignesM.push("Ma carte de fidélité : "+String(p.fidelite).replace("[sans-offres-exh]","").trim())}return post("/equipe/offres",{})}).then(function(r){if(r&&r.texte&&!window.__sxm)lignesM.push("Offres EXHALESSENCE :\n"+r.texte);if(lignesM.length){$("bn-memo").hidden=false;$("bn-memo").textContent=lignesM.join("\n")}}).catch(function(){memoOk=0})}
   razBon();memo();if(ENEDIT){charger(ENEDIT);ENEDIT=null}else if(PRELIEU){$("bn-lieu").value=PRELIEU.lieu;$("bn-date").value=PRELIEU.date;PRELIEU=null}
 };
 
