@@ -661,7 +661,21 @@ body.locked > *:not(#acc-gate){display:none!important} body.locked > #eq-pop.eqw
 <style>#ex-logo-v,#tb-brand img{mix-blend-mode:multiply}</style>
 <style>@media(max-width:640px){.ft-g:not([style*="none"]){display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}.ft-g>p:nth-of-type(2),.ft-g>p:nth-of-type(3){display:contents!important}.ft-g>#ft-esp,.ft-g>#ft-aide{grid-column:1/-1;margin:0}.ft-g button,.ft-g #ft-site-exh,.ft-g #ft-app{padding:7px 3px!important;font-size:10.5px!important;text-align:center;white-space:normal;line-height:1.25;min-width:0;display:flex!important;align-items:center;justify-content:center}}</style>
 <style>#ft-site-exh,#ft-app{opacity:1!important}</style>
-<style>#tb-tel,#tb-mail{min-width:44px;min-height:44px;justify-content:center;align-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:3}</style></head>
+<style>#tb-tel,#tb-mail{min-width:44px;min-height:44px;justify-content:center;align-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative;z-index:3}</style><style id="menu-2lignes-mobile">
+#tb-brand img{border-radius:50%!important;object-fit:cover}
+#mb-home{display:none}
+@media(max-width:700px){
+  #exh-submenu-fixe{flex-wrap:wrap!important;row-gap:6px;padding:8px 14px 0!important}
+  #exh-submenu-fixe #tb-brand{flex:1 1 0;min-width:0;margin:0!important;order:1}
+  #exh-submenu-fixe #tb-ct{order:2}
+  #exh-submenu-fixe #sx-btn{order:3}
+  #exh-submenu-fixe>div.mb-defile{order:4;flex:0 0 100%!important;width:100%;display:flex;align-items:center;gap:22px;border-top:1px solid rgba(201,169,110,.25);padding:2px 2px;scrollbar-width:none;overflow-x:auto!important}
+  #exh-submenu-fixe>div.mb-defile::-webkit-scrollbar{display:none}
+  #exh-submenu-fixe>div.mb-defile>a[data-m]{flex:0 0 auto;white-space:nowrap!important;font-size:15px!important;margin:0!important;padding:12px 0}
+  #mb-home{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:42px;height:38px;border:none;border-radius:19px;background:#F4ECE2;color:var(--brun-m);cursor:pointer;padding:0}
+}
+</style>
+</head>
 <body class="locked">
 <div id="acc-gate" role="dialog" aria-modal="true" aria-labelledby="acc-t" style="position:fixed;inset:0;z-index:9000;background:var(--beige);display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:420px;width:100%;background:white;border-radius:var(--r);box-shadow:var(--sh-lg);padding:30px 24px;text-align:center"><div class="ey">✦ Parfums, Beauté & Bien-être</div><h1 id="acc-t" style="font-family:'Playfair Display',serif;color:var(--brun);font-size:24px;margin:6px 0 14px">EXHALESSENCE</h1><div id="acc-choix"><p style="font-size:15px;line-height:1.6;color:var(--brun);margin:0 0 14px"><b>Vous êtes :</b></p><button id="acc-b-cli" type="button" class="btn-p" style="border:none;justify-content:center;width:100%;margin-bottom:10px">Client(e)</button><button id="acc-b-con" type="button" class="btn-p" style="border:none;justify-content:center;width:100%">Conseiller(ère)</button></div><div id="acc-codebox" hidden><label for="acc-code" style="display:block;font-weight:700;color:var(--brun);margin-bottom:6px;font-size:14px">Saisissez votre code d'accès</label><input id="acc-code" type="password" autocomplete="off" style="width:100%;padding:12px 14px;border:1.5px solid var(--dore);border-radius:var(--r-sm);font-size:16px;font-family:inherit;margin-bottom:10px"/><button id="acc-ok" type="button" class="btn-p" style="border:none;justify-content:center;width:100%">Accéder à la page</button><p id="acc-err" role="alert" style="color:#8B2D22;font-size:13px;margin-top:8px" hidden></p><p style="color:var(--gris);font-size:13px;line-height:1.7;margin-top:14px">Vous n'avez pas le code ?<br>Contactez votre conseiller(ère) EXHALESSENCE.</p><p style="margin-top:12px"><button id="acc-eq-link" type="button" style="background:none;border:none;color:var(--brun-m);text-decoration:underline;font-size:14px;font-family:inherit;cursor:pointer;padding:8px">← Retour</button></p></div><div id="acc-eqp" hidden><p style="font-size:17px;line-height:1.6;color:var(--brun);margin:0 0 6px"><b>Bienvenue dans votre espace équipe</b></p><p style="font-size:14px;line-height:1.7;color:var(--gris);margin:0 0 14px">Identifiez-vous pour retrouver votre compte, ou créez-le si c'est votre première visite.</p><button id="acc-eq-go" type="button" class="btn-p" style="border:none;justify-content:center;width:100%">Se connecter / S'identifier</button><p style="margin-top:12px"><button id="acc-eq-back" type="button" style="background:none;border:none;color:var(--brun-m);text-decoration:underline;font-size:13px;font-family:inherit;cursor:pointer;padding:8px">← Retour</button></p></div><noscript><p style="color:#8B2D22;font-size:13px">JavaScript est nécessaire pour accéder à cette page.</p></noscript></div></div>
 <div id="exh-submenu-fixe" style="display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:400;width:100%;background:#FDFAF7;border-bottom:1px solid rgba(201,169,110,.25);padding:10px 16px;box-shadow:0 2px 10px rgba(44,24,16,.05);box-sizing:border-box;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x">
@@ -1993,7 +2007,7 @@ window.exhMoi=function(p){if(dej||!p||!p.id)return;dej=1;id=p.id;var T=window.TE
   var tl=String(p.tel||"").replace(/[^0-9+]/g,"");if(tl){var a=document.createElement("a");a.href="tel:"+tl;a.textContent="📞 "+p.tel;c.appendChild(a);c.appendChild(document.createElement("br"))}
   if(p.mail&&/^[^\s@<>"'&]+@[^\s@<>"'&]+\.[a-z]{2,}$/i.test(p.mail)){var m=document.createElement("a");m.href="mailto:"+p.mail;m.textContent="✉️ "+p.mail;c.appendChild(m)}}
  if(p.apropos||p.depuis){var at=$("ap-txt"),ad=$("ap-depuis");if(at&&!at.textContent){var cg=(p.civ==="m")?"Conseiller":"Conseillère";at.textContent=p.apropos||"";at.hidden=!p.apropos;ad.textContent=p.depuis?cg+" EXHALESSENCE depuis "+p.depuis:"";ad.hidden=!p.depuis;$("exh-apropos").hidden=false;
-  if(!document.querySelector('a[data-m="exh-apropos"]')){var m0=document.querySelector('a[data-m="exh-bienvenue"]');if(m0){var n0=m0.cloneNode(true);n0.setAttribute("data-m","exh-apropos");n0.textContent="Qui suis-je ?";n0.onclick=function(){allerVersAncreExh("exh-apropos");return false};m0.parentNode.insertBefore(n0,m0.nextSibling)}}}}
+  if(!document.querySelector('a[data-m="exh-apropos"]')){var m0=document.querySelector('a[data-m="exh-bienvenue"]');if(m0){var n0=m0.cloneNode(true);n0.setAttribute("data-m","exh-apropos");n0.textContent="À propos";n0.onclick=function(){allerVersAncreExh("exh-apropos");return false};m0.parentNode.insertBefore(n0,m0.nextSibling)}}}}
  post("/equipe/page",{i:p.id}).then(appliquer).catch(function(){dej=0})};
 })();
 </script>
@@ -2164,6 +2178,30 @@ window.ofMaj=function(){try{var c=cle(),bf=window.ofBfActif(),e=function(i){retu
  e("of-exh").hidden=!!window.exhSansOff;e("of-exh-bf").hidden=!bf;e("of-exh-t").hidden=!window.__ofTxt;e("of-exh-vide").hidden=bf||!!window.__ofTxt;
  if(bf&&c>=IMG_DEBUT)document.querySelectorAll("#of-exh-bf img[data-src]").forEach(function(i){i.src=i.getAttribute("data-src");i.removeAttribute("data-src")})}catch(x){}};
 window.ofMaj();window.cmdOffresMaj&&window.cmdOffresMaj();setInterval(window.ofMaj,60000);
+})();
+</script>
+<script id="menu-2lignes-mobile-js">
+(function(){
+  var bar=document.getElementById("exh-submenu-fixe");if(!bar)return;
+  var box=bar.children[0],brand=document.getElementById("tb-brand");if(!box||!brand)return;
+  var home=document.createElement("button");home.id="mb-home";home.type="button";home.setAttribute("aria-label","Retour en haut de la page");
+  home.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg>';
+  home.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});box.scrollTo&&box.scrollTo({left:0,behavior:"smooth"})});
+  var mq=window.matchMedia("(max-width:700px)");
+  function maj(){
+    if(mq.matches){
+      if(brand.parentNode===box)bar.insertBefore(brand,box);
+      box.classList.add("mb-defile");
+      if(home.parentNode!==box)box.insertBefore(home,box.firstChild);
+    }else{
+      box.classList.remove("mb-defile");
+      if(brand.parentNode!==box)box.insertBefore(brand,box.firstChild);
+      if(home.parentNode)home.parentNode.removeChild(home);
+    }
+    window.dispatchEvent(new Event("resize"));
+  }
+  if(mq.addEventListener)mq.addEventListener("change",maj);else mq.addListener(maj);
+  maj();
 })();
 </script>
 </body></html>
